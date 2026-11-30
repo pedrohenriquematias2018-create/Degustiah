@@ -5,9 +5,10 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        primary: "#55122a",
-        "primary-light": "#571e0b",
-        muted: "#ffffff",
+        "bordo": "#5c0120",
+        "amarelo": "#fcecae",
+        "marrom": "#b37647",
+        "rosa": "#ffedf1"
       },
     },
   },

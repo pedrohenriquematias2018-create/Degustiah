@@ -78,13 +78,21 @@ function finalizar() {{/*Aqui é pra finalizar e falar com o vendedor*/}
       resizeMode="cover"
     />
     <ScrollView className="flex-1 px-5">
-      <View className="mt-12 mb-6">
-        <Text className="text-base text-muted">Bem-vindo(a) à</Text>
-        <Text className="text-4xl font-bold text-primary mt-1">
-          Hora de Degustar
-        </Text>
-        <Text className="text-base text-muted mt-1">
-          Escolha seus cookies e envie o pedido pelo WhatsApp.
+      <View className="mt-6 mb-3">
+  <View className="flex-row items-center">
+    <Image
+      source={require("../../assets/images/mascote1.png")}
+      style={{ width: 90, height: 90 }}
+      resizeMode="contain"
+    />
+    <Image
+      source={require("../../assets/images/titulo.png")}
+      style={{ flex: 1, height: 350, marginVertical: -200 }}
+      resizeMode="contain"
+    />
+  </View>
+  <Text className="text-base text-muted mt-1">
+    Escolha seus cookies e envie o pedido pelo WhatsApp.
   </Text>
 </View>
 
@@ -94,8 +102,8 @@ function finalizar() {{/*Aqui é pra finalizar e falar com o vendedor*/}
     value={busca}
     onChangeText={setBusca}
     placeholder="Buscar sabor..."
-    placeholderTextColor="#ffffff"
-    className="bg-primary-light rounded-xl px-4 py-3 mb-4"
+    placeholderTextColor="white"
+    className="bg-marrom rounded-xl px-4 py-3 mb-4"
   />{/*Essa parte desenha a barra de pesquisa na tela */}
 
       <View className="flex-row flex-wrap mb-4">
@@ -103,10 +111,10 @@ function finalizar() {{/*Aqui é pra finalizar e falar com o vendedor*/}
       <TouchableOpacity
         key={c}
         onPress={() => setCategoria(c)}
-        className={`px-4 py-2 rounded-full mr-2 mb-2 border border-primary ${categoria === c ? "bg-white" : "bg-primary-light"//aqui faz os botões de categoria e muda a cor se estiver selecionado
+        className={`px-4 py-2 rounded-full mr-2 mb-2 border ${categoria === c ? "bg-amarelo": "bg-marrom"//aqui faz os botões de categoria e muda a cor se estiver selecionado
         }`}
       >
-        <Text className={categoria === c ? "text-primary-light font-bold" : "text-white font-bold"}>{/*Aqui eu altero a fontedos botões de categoria*/}
+        <Text className={categoria === c ? "text-bordo font-bold" : "text-white font-bold"}>{/*Aqui eu altero a fontedos botões de categoria*/}
           {c}
         </Text>
       </TouchableOpacity>
@@ -118,7 +126,7 @@ function finalizar() {{/*Aqui é pra finalizar e falar com o vendedor*/}
           <TouchableOpacity
             key={item.id}
             onPress={() => adicionar(item)}//"Ao tocar, ative a função adicionar"
-            className="w-[48%] bg-primary-light p-3 rounded-2xl items-center mb-4"
+            className="w-[48%] bg-marrom p-3 rounded-2xl items-center mb-4"
             
           >
             <Image
@@ -128,39 +136,39 @@ function finalizar() {{/*Aqui é pra finalizar e falar com o vendedor*/}
               resizeMode={item.ajuste ?? "cover"}
 />{/*era melhor mudar a foto  original, mas mexi aqui direto, é ruim pq deixa a foto pesada*/}
             <Text className="font-bold text-center text-white">{item.nome}</Text>
-            <Text className="text-muted mt-1">{formatar(item.preco)}</Text>
+            <Text className="text-white mt-1">{formatar(item.preco)}</Text>
           </TouchableOpacity>
         ))}
       </View>
       {cookiesFiltrados.length === 0 && (
-  <Text className="text-muted mb-4">Nenhum sabor encontrado.</Text>
+  <Text className="text-bordo mb-4">Nenhum sabor encontrado.</Text>
 )}
 {/*Daqui*/}
-      <Text className="text-2xl font-bold mb-4">Carrinho</Text>{/*Nada de claudia aqui não, tô umas 4 horas aqui.*/}
+      <Text className="text-2xl bg- bordo font-bold mb-4">Carrinho:</Text>{/*Nada de claudia aqui não, tô umas 4 horas aqui.*/}
 
          {carrinho.length === 0 ? (
             pedidoFinalizado? (
-               <View className="bg-primary-light rounded-2xl p-5">
-      <Text className="text-primary text-lg font-bold">
+               <View className="bg-bordo rounded-2xl p-5">
+      <Text className="text-amarelo text-2xl font-bold">
         Pedido realizado!
       </Text>
-      <Text className="text-muted mt-1">
+      <Text className="text-amarelo mt-1 text-xl">
         Obrigado pela preferência.
       </Text>
     </View>
   ) : (
-          <Text className="text-muted">Seu carrinho está vazio.</Text>
+          <Text className="text-bordo font-bold text-xl">Seu carrinho está vazio.</Text>
   )
         ) : (
           <View>
             {carrinho.map((item) => (
               <View
                 key={item.id}
-                className="flex-row items-center justify-between bg-primary-light rounded-2xl p-4 mb-3"
+                className="flex-row items-center justify-between bg-marrom rounded-2xl p-4 mb-3"
               >
                 <View className="flex-1">
-                  <Text className="font-bold">{item.nome}</Text>
-                  <Text className="text-muted">
+                  <Text className="font-bold text-white">{item.nome}</Text>
+                  <Text className="text-white text-branco">
                     {formatar(item.preco * item.qtd)} {/*calcula o preço total*/}
                   </Text>
                 </View>
@@ -168,16 +176,16 @@ function finalizar() {{/*Aqui é pra finalizar e falar com o vendedor*/}
                 <View className="flex-row items-center">
                   <TouchableOpacity
                     onPress={() => remover(item.id)}
-                    className="bg-white w-9 h-9 rounded-full items-center justify-center"
+                    className="bg-amarelo w-9 h-9 rounded-full items-center justify-center"
                   >
-                    <Text className="text-primary text-xl font-bold">-</Text>
+                    <Text className=" text-xl font-bold">-</Text>
                   </TouchableOpacity>
 
                   <Text className="mx-3 font-bold">{item.qtd}</Text>
 
                   <TouchableOpacity
                     onPress={() => adicionar(item)}
-                    className="bg-white w-9 h-9 rounded-full items-center justify-center"
+                    className="bg-amarelo w-9 h-9 rounded-full items-center justify-center"
                   >
                     <Text className="text-primary text-xl font-bold">+</Text>
                   </TouchableOpacity>
@@ -185,23 +193,23 @@ function finalizar() {{/*Aqui é pra finalizar e falar com o vendedor*/}
               </View>
             ))}
 
-            <View className="bg-primary rounded-2xl p-5 mt-2">
-              <Text className="text-white text-base">Total</Text>
-              <Text className="text-white text-3xl font-bold">
+            <View className="bg-bordo rounded-2xl p-5 mt-2">
+              <Text className="text-amarelo text-base">Total</Text>
+              <Text className="text-amarelo text-3xl font-bold">
                 {formatar(total)}
               </Text>
 
               <TouchableOpacity
                 onPress={finalizar}
-                className="bg-white py-3 rounded-xl mt-4 items-center"
+                className="bg-amarelo py-3 rounded-xl mt-4 items-center"
 >
-                <Text className="text-primary font-bold">Finalizar pedido</Text>
+                <Text className="text-bordo font-bold">Finalizar pedido</Text>
               </TouchableOpacity>
             </View>
             <TouchableOpacity
               onPress={() => setCarrinho([])}//Ao tocar vai zerar a lista carrinho
               className = "py-3 mt-3 items-center">
-              <Text className="text-primary font-bold">Limpar carrinho</Text>
+              <Text className="text-bordo font-bold">Limpar carrinho</Text>
             </TouchableOpacity>
           </View>
         )}

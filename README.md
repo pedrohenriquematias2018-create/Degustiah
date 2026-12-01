@@ -18,7 +18,7 @@ Aplicativo mobile desenvolvido em **React Native** com **Expo** e estilizado com
 
 1. Clone este repositório:
    ```bash
-   git clone https://github.com/pedrohenriquematias2018-create/Hora-de-Degustar.git
+   git clone https://github.com/pedrohenriquematias2018-create/Degustiah.git
    
 2. Instale as dependências:
 

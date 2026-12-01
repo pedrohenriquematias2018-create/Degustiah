@@ -1,6 +1,6 @@
-# 🍪 Hora de Degustar
+# 🍪 Degustiah
 
-Aplicativo mobile desenvolvido em **React Native** com **Expo** e estilizado com **NativeWind (Tailwind CSS)**. O app funciona como um cardápio digital interativo de cookies artesanais, contando com busca inteligente, filtro por categorias, carrinho de compras e envio direto do pedido formatado para o WhatsApp.
+Aplicativo mobile desenvolvido em **React Native** com **Expo** e estilizado com **NativeWind (Tailwind CSS)**. O app funciona como um cardápio digital interativo de cookies, contando com busca inteligente, filtro por categorias, carrinho de compras e envio direto do pedido para o WhatsApp.
 
 ## 🚀 Funcionalidades
 - 🔍 **Busca em tempo real** com normalização de acentos e letras maiúsculas/minúsculas.

@@ -1,5 +1,6 @@
 import { useState } from "react"; // A memória do app
 import { Image, Linking, ScrollView, Text, TextInput, TouchableOpacity, View } from "react-native";
+import {useFonts} from "expo-font";
 
 type Cookie = { id: number; nome: string; preco: number; foto: any; categoria: string; ajuste?: "cover" | "contain" };
 type ItemCarrinho = Cookie & { qtd: number };
@@ -69,34 +70,45 @@ function finalizar() {{/*Aqui é pra finalizar e falar com o vendedor*/}
   setCarrinho([]);
   setPedidoFinalizado(true);
 }
-
-  return(
-      <View className="flex-1">
+const [fontesCarregadas] = useFonts({
+  Against: require("../../assets/fonts/against.ttf"),
+})
+if (!fontesCarregadas) {
+  return null;
+}
+return(
+  <View className="flex-1">
     <Image
       source={require("../../assets/images/fundo.jpeg")}
       style={{ position: "absolute", width: "100%", height: "100%" }}
       resizeMode="cover"
-    />
-    <ScrollView className="flex-1 px-5">
-      <View className="mt-6 mb-3">
-  <View className="flex-row items-center">
-    <Image
-      source={require("../../assets/images/mascote1.png")}
-      style={{ width: 90, height: 90 }}
-      resizeMode="contain"
-    />
-    <Image
-      source={require("../../assets/images/titulo.png")}
-      style={{ flex: 1, height: 350, marginVertical: -200 }}
-      resizeMode="contain"
-    />
-  </View>
-  <Text className="text-base text-muted mt-1">
-    Escolha seus cookies e envie o pedido pelo WhatsApp.
+     />
+    <ScrollView className="flex-1" contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 20}}>
+      <View style={{ width: "100%", maxWidth: 600 }}>
+      <View className="mt-2 mb-1 -mx-2">
+        <View className="flex-row items-center">
+          <Image
+            source={require("../../assets/images/mascote1.png")}
+            style={{ width: 90, height: 90 }}
+            resizeMode="contain"
+          />
+          <View className="flex-1">
+            <Image
+              source={require("../../assets/images/titulo2.png")}
+              style={{ width: 220, height:70}}
+              resizeMode="contain"
+            />
+          </View>
+        </View>
+      </View>
+<Text className="text-xs text-bordo mt-0 text-center px-6 mb-4">
+    Seu próximo cookie favorito está a poucos cliques! Escolha os sabores e finalize o pedido. Você será direcionado ao WhatsApp para concluir sua compra com a gente!
   </Text>
 </View>
 
-    <Text className="text-2xl font-bold mb-4">Sabores:</Text>
+    <Text style={{ fontFamily: "Against" }} className="text-2xl mb-4 text-bordo">
+      Sabores:
+    </Text>
       {/*<Text>Itens no carrinho: {carrinho.length}</Text>*/}
     <TextInput
     value={busca}
@@ -144,7 +156,7 @@ function finalizar() {{/*Aqui é pra finalizar e falar com o vendedor*/}
   <Text className="text-bordo mb-4">Nenhum sabor encontrado.</Text>
 )}
 {/*Daqui*/}
-      <Text className="text-2xl bg- bordo font-bold mb-4">Carrinho:</Text>{/*Nada de claudia aqui não, tô umas 4 horas aqui.*/}
+      <Text style={{ fontFamily: "Against" }} className="text-2xl text-bordo mb-4">Carrinho:</Text>{/*Nada de claudia aqui não, tô umas 4 horas aqui.*/}
 
          {carrinho.length === 0 ? (
             pedidoFinalizado? (
@@ -193,7 +205,8 @@ function finalizar() {{/*Aqui é pra finalizar e falar com o vendedor*/}
               </View>
             ))}
 
-            <View className="bg-bordo rounded-2xl p-5 mt-2">
+            <View className="bg-bordo rounded-2xl p-4 mt-2 flex-row items-center">
+              <View className="flex-1">
               <Text className="text-amarelo text-base">Total</Text>
               <Text className="text-amarelo text-3xl font-bold">
                 {formatar(total)}
@@ -201,14 +214,21 @@ function finalizar() {{/*Aqui é pra finalizar e falar com o vendedor*/}
 
               <TouchableOpacity
                 onPress={finalizar}
-                className="bg-amarelo py-3 rounded-xl mt-4 items-center"
+                className="bg-amarelo py-2 rounded-xl mt-3 items-center"
 >
                 <Text className="text-bordo font-bold">Finalizar pedido</Text>
               </TouchableOpacity>
             </View>
+            
+            <Image
+              source={require("../../assets/images/mascote2.png")}
+              style={{ width: 90, height: 90, marginLeft: 12 }}
+              resizeMode="contain"
+            />
+            </View>
             <TouchableOpacity
               onPress={() => setCarrinho([])}//Ao tocar vai zerar a lista carrinho
-              className = "py-3 mt-3 items-center">
+              className = "py-2 mt-3 items-center">
               <Text className="text-bordo font-bold">Limpar carrinho</Text>
             </TouchableOpacity>
           </View>

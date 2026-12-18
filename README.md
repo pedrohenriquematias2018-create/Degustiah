@@ -22,8 +22,10 @@ Aplicativo mobile desenvolvido em **React Native** com **Expo** e estilizado com
    
 2. Instale as dependências:
 
-npm install
+   ```bash
+   npm install
 
 3. Inicie o servidor do Expo:
 
-npx expo start
+   ```bash
+   npx expo start
